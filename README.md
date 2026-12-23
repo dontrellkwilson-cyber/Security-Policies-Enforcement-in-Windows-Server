@@ -66,6 +66,13 @@ I navigated to `Computer Configuration → Policies → Windows Settings → Sec
 | **Maximum password age** | `60` days |
 | **Enforce password history** | `3` passwords remembered |
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ac6fd3c1-e3ec-4415-9e84-f4fc9f3697a3" width="450" alt="Screenshot 1"/>
+  <img src="https://github.com/user-attachments/assets/6817722f-9cb2-4a2c-b5ba-8e0d735467b9" width="450" alt="Screenshot 2"/>
+  <img src="https://github.com/user-attachments/assets/5a3f37f9-8e19-4925-9846-04d06b106782" width="450" alt="Screenshot 3"/>
+  <img src="https://github.com/user-attachments/assets/d14ff7c0-94dd-4b11-aad7-c09681c03a1c" width="450" alt="Screenshot 4"/>
+</p>
+
 Next, under **Account Lockout Policy**, I configured:
 
 | Policy Setting | Configured Value |
@@ -73,22 +80,20 @@ Next, under **Account Lockout Policy**, I configured:
 | **Account lockout threshold** | `5` invalid logon attempts |
 | **Account lockout duration** | `30` minutes |
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c6833ca8-fbcc-412a-bea8-2f874e2230ed" width="450" alt="Screenshot 1"/>
+  <img src="https://github.com/user-attachments/assets/de6a9a2b-14a6-4104-a538-4e11710840eb" width="450" alt="Screenshot 2"/>
+  <img src="https://github.com/user-attachments/assets/5b3ee98a-56df-48de-b332-91c837008718" width="450" alt="Screenshot 3"/>
+</p>
+
 After applying the settings, I ran `gpupdate` in PowerShell to enforce the Group Policy updates immediately rather than waiting for the default 90-minute refresh cycle:
 
 ```powershell
 gpupdate
 ```
 
-> **[INSERT PIC HERE (Left): Group Policy Management Editor (`zywin01`) — Password Policy settings (`8` chars, `60` days, `3` history)]**
-> **[INSERT PIC HERE (Right): Group Policy Management Editor (`zywin01`) — Account Lockout Policy settings (`5` attempts, `30` min duration)]**
 <p align="center">
-  <img src="INSERT_PIC_HERE" width="350" alt="First screenshot" />
-  <img src="INSERT_PIC_HERE" width="350" alt="Second screenshot" />
-</p>
-
-> **[INSERT PIC HERE: PowerShell (`zywin01`) — `gpupdate` completing successfully]**
-<p align="center">
-  <img src="INSERT_PIC_HERE" width="550" alt="image" />
+  <img src="https://github.com/user-attachments/assets/0fb5786e-80e5-4965-90ce-cf07c7961dee" width="450" alt="Screenshot 4"/>
 </p>
 
 ---
@@ -117,18 +122,18 @@ Next, in File Explorer, I created **`C:\Data`**, opened **Properties → Securit
 | Type | `All` |
 | Permissions | `Full control` |
 
-> **[INSERT PIC HERE (Left): Group Policy Management Editor (`zywin01`) — `Audit File System` enabled for Success and Failure]**
-> **[INSERT PIC HERE (Right): Auditing Entry for `Data` (`zywin01`) — `Authenticated Users`, Type: `All`, `Full control`]**
 <p align="center">
-  <img src="INSERT_PIC_HERE" width="350" alt="First screenshot" />
-  <img src="INSERT_PIC_HERE" width="350" alt="Second screenshot" />
+  <img src="https://github.com/user-attachments/assets/50a1707b-ebb2-4cde-bb4b-87cc5708bf54" width="450" alt="Screenshot 1"/>
+  <img src="https://github.com/user-attachments/assets/7ab4b436-b306-44e2-ac71-81d863f2bda3" width="450" alt="Screenshot 2"/>
+  <img src="https://github.com/user-attachments/assets/29bbf366-378c-4b71-bee7-d1195eb977c0" width="450" alt="Screenshot 3"/><br>
+  <img src="https://github.com/user-attachments/assets/99ef5eed-48ef-4be7-9c5d-47d996fd721f" width="450" alt="Screenshot 4"/>
+  <img src="https://github.com/user-attachments/assets/5d7a7107-1901-4f81-bddd-9cce8cc80eaa" width="450" alt="Screenshot 5"/>
 </p>
 
 To confirm `C:\Data` was being audited, I opened **Server Manager → Tools → Event Viewer**, navigated to **Windows Logs → Security**, and inspected the top event entry. Event ID **`4663`** confirmed object access attempts were being logged.
 
-> **[INSERT PIC HERE: Event Viewer (`zywin01`) — `Windows Logs → Security` showing Event ID `4663` details for `C:\Data`]**
 <p align="center">
-  <img src="INSERT_PIC_HERE" width="550" alt="image" />
+  <img src="https://github.com/user-attachments/assets/fe9a89d5-3377-4060-a5fa-808eed7f1f6e" width="450" alt="Screenshot 6"/>
 </p>
 
 ---
@@ -162,11 +167,14 @@ Under **Scan**, I configured:
 | **Specify the scan type to use for a scheduled scan** | `Enabled` (`Full system scan`) |
 | **Specify the day of the week to run a scheduled scan** | `Enabled` (`Saturday`) |
 
-> **[INSERT PIC HERE (Left): Group Policy Management Editor (`zywin01`) — `Real-time Protection` policy settings]**
-> **[INSERT PIC HERE (Right): Group Policy Management Editor (`zywin01`) — `Scan` policy settings (`3` quick scan interval, `Full system scan`, `Saturday`)]**
 <p align="center">
-  <img src="INSERT_PIC_HERE" width="350" alt="First screenshot" />
-  <img src="INSERT_PIC_HERE" width="350" alt="Second screenshot" />
+  <img src="https://github.com/user-attachments/assets/38bc6519-d769-43cd-bc81-b316442bfe5c" width="450" alt="Screenshot 1"/>
+  <img src="https://github.com/user-attachments/assets/8682e053-635c-48c9-af0f-a83e76bf3ce1" width="450" alt="Screenshot 2"/>
+  <img src="https://github.com/user-attachments/assets/b4c89ed2-7816-4fc5-bdb4-b7ac21e3728e" width="450" alt="Screenshot 3"/>
+  <img src="https://github.com/user-attachments/assets/e85b3bef-f57e-4036-8d10-299f71ae7527" width="450" alt="Screenshot 4"/>
+  <img src="https://github.com/user-attachments/assets/dfa76a6e-1232-49c7-801c-07a03d593058" width="450" alt="Screenshot 5"/>
+  <img src="https://github.com/user-attachments/assets/1421f1e2-3b0a-4166-800b-1550d924a69d" width="450" alt="Screenshot 6"/>
+  <img src="https://github.com/user-attachments/assets/9b994457-25af-4b75-a823-eea8ad221e07" width="450" alt="Screenshot 7"/>
 </p>
 
 ## Key Takeaways
@@ -181,4 +189,3 @@ This lab demonstrated how Windows Server Group Policy enforces technical securit
 
 ---
 
-> **Note:** This repository documents work completed in an authorized educational lab environment. All domain names, systems, and policies shown are configured strictly for cybersecurity training.
